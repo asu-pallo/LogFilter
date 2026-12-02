@@ -1,0 +1,17 @@
+# 받은 로그 파일 (실기기 로그라 저장소에 올리지 않는다)
+LogFilter_ios_*.txt
+LogFilter_android_*.txt
+
+# 실행할 때마다 바뀌는 개인 설정 (없으면 기본값으로 시작하고 종료할 때 다시 만들어진다)
+LogFilter.ini
+LogFilterColor.ini
+RecentFile.ini
+
+# 빌드 산출물 · 예전 버전 jar (최신 버전 jar 만 올린다)
+bin/
+LogFilter_2.*.jar
+
+# 백업 · IDE · macOS
+bak/
+.idea/
+.DS_Store
