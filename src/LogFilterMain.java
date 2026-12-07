@@ -83,7 +83,7 @@ public class LogFilterMain extends JFrame implements INotiEvent
     private static final long serialVersionUID           = 1L;
     
     static final String       LOGFILTER                  = "LogFilter";
-    static final String       VERSION                    = "Version 3.0.0";
+    static final String       VERSION                    = "Version 3.0.1";
     static final String       MODIFIER                  = "(Modifier: Asukim)";
     static final String       MODIFIER_PREV             = "(Modifier: KimMinTae)";   // 2.3.17 까지의 변경 이력에 쓰는 표기
     final String              COMBO_ANDROID              = "Android          ";
@@ -268,7 +268,7 @@ public class LogFilterMain extends JFrame implements INotiEvent
                 Desktop desktop = Desktop.getDesktop();
                 File dirToOpen = null;
                 try {
-                    dirToOpen = new File(".");
+                    dirToOpen = logDir();
                     desktop.open(dirToOpen);
                 } catch (Exception e) {
                 }
@@ -316,7 +316,22 @@ public class LogFilterMain extends JFrame implements INotiEvent
     	boolean isIos = (m_comboDeviceCmd != null && m_comboDeviceCmd.getSelectedIndex() == DEVICES_IOS);
         Date now = new Date();
         SimpleDateFormat format = new SimpleDateFormat("yyyyMMdd_HHmmss");
-        return "LogFilter_" + (isIos ? "ios_" : "android_") + format.format(now) + ".txt";
+        String name = "LogFilter_" + (isIos ? "ios_" : "android_") + format.format(now) + ".txt";
+        return new File(logDir(), name).getPath();
+    }
+
+    // 실행 위치(작업 폴더)와 상관없이 jar 옆 log/ 에 모은다.
+    static File logDir()
+    {
+        File dir;
+        try {
+            File jar = new File(LogFilterMain.class.getProtectionDomain().getCodeSource().getLocation().toURI());
+            dir = new File(jar.isFile() ? jar.getParentFile() : jar, "log");
+        } catch (Exception e) {
+            dir = new File("log");
+        }
+        dir.mkdirs();
+        return dir;
     }
     
     static boolean s_bSettingSaved = false;
@@ -799,6 +814,7 @@ public class LogFilterMain extends JFrame implements INotiEvent
     {
         addDesc(VERSION);
         addDesc("");
+        addDesc("Version 3.0.1 : 받은 로그를 jar 옆 log 폴더에 저장, 'Show in Finder' 도 그 폴더를 엶 (2026.12.07)" + MODIFIER);
         addDesc("Version 3.0.0 : 화면 디자인 변경 (툴바, 접이식 필터/설정, 북마크 목록 패널), 필터에 '&' (AND) 지원 (예: A&B|C) (2026.12.01)" + MODIFIER);
         addDesc("Version 3.0.0 : [iOS] 한글/이모지 깨짐 수정, 로그 레벨 필터 지원, Highlight 표시 오류 수정, 옵션/컬럼 너비 저장 (2026.12.01)" + MODIFIER);
         addDesc("Version 2.3.17 :[iOS] Newtork device 와 연동 처리 (2023.12.12)" + MODIFIER_PREV);
